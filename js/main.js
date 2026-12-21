@@ -142,7 +142,7 @@
       '&body=' + encodeURIComponent(lines.join('\n'));
     try { w.location.href = href; } catch (e) {}
   }
-  var form = d.querySelector('.form');
+  var form = d.querySelector('form.form:not(.checkout)'); // 주문 폼(order.html)은 order.js 가 처리
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var data = {};
