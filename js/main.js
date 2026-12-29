@@ -20,20 +20,30 @@
   }
 
   /* 문의: 서버가 없어 메일 앱에 내용을 채워 연다 */
+  var last = '';
   function send(data) {
-    var ko = { name: '이름', company: '상호', contact: '연락처', type: '문의 종류', message: '내용' };
+    var ko = { name: '이름', company: '회사명', contact: '연락처', type: '문의 종류', message: '내용' };
     var lines = Object.keys(data).map(function (k) { return (ko[k] || k) + ': ' + data[k]; });
+    last = lines.join('\n');
     w.location.href = 'mailto:harry@harry-code.com?subject=' + encodeURIComponent('[해리코드 홈페이지 문의] ' + (data.company || data.contact || '')) +
       '&body=' + encodeURIComponent(lines.join('\n'));
   }
-  var form = d.querySelector('form.form:not(.checkout)');   // 비공개 주문 폼은 order.js 가 처리
+  var form = d.querySelector('form.form:not(.checkout)');
+  if (form) form.noValidate = true;
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var data = {};
     form.querySelectorAll('input,select,textarea').forEach(function (f) { if (f.name) data[f.name] = f.value.trim(); });
     var empty = ['name', 'contact', 'message'].filter(function (k) { return !data[k]; })[0];
+    form.querySelectorAll('[aria-invalid]').forEach(function (f) { f.removeAttribute('aria-invalid'); });
     form.classList.toggle('invalid', !!empty);
-    if (empty) { form.elements[empty].focus(); return; }
+    if (empty) { form.elements[empty].setAttribute('aria-invalid', 'true'); form.elements[empty].focus(); return; }
     send(data); form.classList.add('sent');
+  });
+  var copy = form && form.querySelector('.copy');
+  if (copy) copy.addEventListener('click', function () {
+    var done = function (t) { copy.textContent = t; };
+    if (!navigator.clipboard) { done('복사하지 못했습니다'); return; }
+    navigator.clipboard.writeText(last).then(function () { done('복사했습니다'); }, function () { done('복사하지 못했습니다'); });
   });
 })();

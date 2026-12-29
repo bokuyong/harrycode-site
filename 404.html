@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="/css/style.css">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}@media(max-width:680px){.hdr{position:static!important}.hdr-cta{display:none!important}}</style></noscript>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -41,7 +41,7 @@
   "@type": "Person",
   "name": "이한솔"
  },
- "description": "예약·결제·관리자 홈페이지 제작, iOS·Android 앱 개발, 웹서비스·AI, 광고 대행.",
+ "description": "예약·결제·관리자 홈페이지 제작, iOS·Android 앱 개발, 웹서비스·AI, 광고 운영.",
  "telephone": "+82-10-9247-2462",
  "address": {
   "@type": "PostalAddress",
@@ -50,15 +50,13 @@
   "addressCountry": "KR"
  },
  "knowsAbout": [
-  "홈페이지 제작",
-  "예약 시스템",
-  "결제 연동",
   "앱 개발",
-  "웹서비스",
-  "LLM",
-  "광고 대행",
-  "기구 설계",
-  "펌웨어"
+  "iOS",
+  "Android",
+  "홈페이지 제작",
+  "웹서비스 개발",
+  "광고 운영",
+  "크라우드펀딩"
  ]
 }
 </script>
@@ -73,8 +71,8 @@
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="/index.html">홈</a>
-      <a href="/services.html">맡는 일</a>
-      <a href="/work.html">프로젝트</a>
+      <a href="/services.html">서비스</a>
+      <a href="/work.html">포트폴리오</a>
       <a href="/about.html">회사소개</a>
       <a class="btn btn-p" href="/index.html#contact">문의하기</a>
     </nav>
@@ -86,10 +84,11 @@
 <main id="main">
   <section class="page-head" style="min-height:52vh;display:flex;align-items:center">
     <div class="wrap">
-      <span class="eyebrow">404</span>
+      <div>
       <h1>찾는 페이지가 없습니다</h1>
       <p class="lead">주소가 바뀌었거나 잘못 입력됐을 수 있습니다. 아래에서 다시 찾아보세요.</p>
-      <div class="btn-row" style="margin-top:32px"><a class="btn btn-p" href="/">홈으로</a><a class="btn btn-s" href="/services.html">맡는 일 보기</a></div>
+      <div class="btn-row" style="margin-top:32px"><a class="btn btn-p" href="/">홈으로</a><a class="btn" href="/services.html">서비스 보기</a></div>
+      </div>
     </div>
   </section>
 </main>
@@ -101,15 +100,15 @@
         <a class="logo" href="/index.html" aria-label="해리코드 홈">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#d1342b" d="M0 0h32v32H0z"/><path stroke="white" stroke-width="4" d="M9 7v18M23 7v18M9 16h14"/></svg><b>harrycode</b>
         </a>
-        <p style="margin-top:16px;max-width:380px">예약·결제가 되는 홈페이지와 앱, 웹서비스를 만들고 광고 운영을 맡습니다.</p>
+        <p style="margin-top:16px;max-width:380px">앱과 웹서비스를 개발하고 디지털 광고를 운영합니다.</p>
       </div>
       <div class="cols">
-        <div><h4>둘러보기</h4><ul><li><a href="/index.html">홈</a></li><li><a href="/services.html">맡는 일</a></li><li><a href="/work.html">프로젝트</a></li><li><a href="/about.html">회사소개</a></li><li><a href="/index.html#contact">문의</a></li></ul></div>
+        <div><h4>둘러보기</h4><ul><li><a href="/index.html">홈</a></li><li><a href="/services.html">서비스</a></li><li><a href="/work.html">포트폴리오</a></li><li><a href="/about.html">회사소개</a></li><li><a href="/index.html#contact">문의</a></li></ul></div>
         <div><h4>연락처</h4><ul><li><a href="mailto:harry@harry-code.com">harry@harry-code.com</a></li><li>경기도 용인시 처인구</li></ul></div>
       </div>
     </div>
     <div class="legal">
-      <span>해리코드 (HarryCode)</span><span>대표 이한솔</span><span>사업자등록번호 321-46-01239</span><span>전화 010-9247-2462</span><span>© 2026 HarryCode. All rights reserved.</span>
+      <span>해리코드 (HarryCode)</span><span>대표 이한솔</span><span>사업자등록번호 321-46-01239</span><span>전화 <a href="/tel:010-9247-2462">010-9247-2462</a></span><span>© 2026 HarryCode. All rights reserved.</span>
     </div>
   </div>
 </footer>
