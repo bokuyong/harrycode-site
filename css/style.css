@@ -169,10 +169,11 @@ html:not(.is-moving) .app-stage .dev{position:static;flex:none;width:min(62%,270
 input,select,textarea{width:100%;min-height:54px;padding:12px 16px;border:1px solid #6d747e;border-radius:8px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--ink);outline-offset:1px}
 textarea{min-height:160px;resize:vertical}
-.full,.form-note,.form-done,.form-err,.form>.btn{grid-column:1/-1}
+.full,.form-note,.form-done,.form-err,.form-fail,.form-ok,.form>.btn{grid-column:1/-1}
 .form-note{font-size:15.5px;color:#565c65}
-.form-err,.form-done{display:none}
-.invalid .form-err,.sent .form-done{display:block}
+.form-err,.form-done,.form-fail,.form-ok{display:none}
+.invalid .form-err,.sent .form-done,.failed .form-fail,.ok .form-ok{display:block}
+.ok>:not(.form-ok){display:none}
 .form-err{color:#a92119;font-weight:550}
 
 /* 안쪽 페이지 */
@@ -237,7 +238,7 @@ textarea{min-height:160px;resize:vertical}
 .sum>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
 .sum>div:last-child{border-bottom:1px solid var(--line)}
 .sum dd{color:var(--ink);font-size:clamp(36px,3.6vw,56px);font-weight:600;letter-spacing:-.05em;line-height:1.1}
-.copy{margin-top:12px}
+.copy{display:flex;width:max-content;margin-top:16px}
 .about-hero p{font-size:20px}
 .facts{margin-top:48px}
 .facts>div{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:19px 0;border-top:1px solid #cfd3d8}
@@ -285,7 +286,7 @@ textarea{min-height:160px;resize:vertical}
 }
 @media(max-width:680px){
   .hero{padding-top:52px}
-  .hero h1{font-size:clamp(36px,11.6vw,52px)}
+  .hero h1{font-size:clamp(32px,10.8vw,52px)}
   .reel{margin-top:48px}
   .reel-row{height:340px;gap:16px}
   .is-moving .reel-row{padding-right:16px}
@@ -349,3 +350,15 @@ textarea{min-height:160px;resize:vertical}
 .about-hero p+p{margin-top:20px}
 ::placeholder{color:#596069;opacity:1}
 [aria-invalid]{border-color:#a92119}
+.gotcha{position:absolute;left:-9999px}
+.agree{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-weight:550}
+.agree input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--ink)}
+.form-fail{color:var(--ink)}
+.form-ok{padding:48px;border-radius:14px;background:#fff;color:var(--ink);outline:0}
+.form-ok h3{font-size:clamp(26px,2.6vw,36px)}
+.form-ok p{margin-top:12px}
+[aria-disabled=true]{opacity:.6}
+.policy{max-width:860px}
+.policy h2{margin:64px 0 14px;font-size:26px}
+.policy h2:first-child{margin-top:0}
+.policy .facts{margin:28px 0}
